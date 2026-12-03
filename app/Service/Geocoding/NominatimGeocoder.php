@@ -59,7 +59,7 @@ class NominatimGeocoder
     {
         $cached = Redis::get(static::cacheKey($query));
 
-        return $cached !== null && $cached !== false;
+        return $cached !== null;
     }
 
     /**
@@ -70,7 +70,7 @@ class NominatimGeocoder
         $cacheKey = static::cacheKey($query);
 
         $cached = Redis::get($cacheKey);
-        if ($cached !== null && $cached !== false) {
+        if ($cached !== null) {
             return $cached === self::NOT_FOUND ? null : json_decode($cached, true);
         }
 
@@ -161,7 +161,7 @@ class NominatimGeocoder
 
         while (true) {
             $lastRequestAt = Redis::get(self::THROTTLE_KEY);
-            $elapsed = $lastRequestAt === null || $lastRequestAt === false
+            $elapsed = $lastRequestAt === null
                 ? null
                 : microtime(true) - (float) $lastRequestAt;
 

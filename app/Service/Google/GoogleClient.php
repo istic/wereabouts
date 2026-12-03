@@ -157,7 +157,7 @@ class GoogleClient
     protected function readVenueCache(string $cacheKey): ?array
     {
         $raw = Redis::get($cacheKey);
-        if ($raw === null || $raw === false) {
+        if ($raw === null) {
             return null;
         }
 

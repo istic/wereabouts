@@ -1,3 +1,6 @@
+# CI passes the org-level PHP_VERSION variable; the default is for local builds.
+ARG PHP_VERSION=8.4
+
 FROM node:26-alpine AS node-deps
 WORKDIR /var/www/html
 COPY package.json package-lock.json ./
@@ -10,7 +13,7 @@ ARG APP_ENV=production
 ENV APP_ENV=$APP_ENV
 RUN npm run build
 
-FROM php:8.5-fpm-alpine
+FROM php:${PHP_VERSION}-fpm-alpine
 WORKDIR /var/www/html
 
 COPY --from=mlocati/php-extension-installer:2 /usr/bin/install-php-extensions /usr/bin/install-php-extensions

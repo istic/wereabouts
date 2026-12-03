@@ -18,7 +18,13 @@ permissions: {}
 
 jobs:
   automerge:
-    if: github.actor == 'dependabot[bot]'
+    # Under pull_request_target this job holds secrets, so don't rely on
+    # github.actor alone: also require that Dependabot authored the PR and
+    # that its head is a branch in this repo (not a fork).
+    if: >-
+      github.actor == 'dependabot[bot]' &&
+      github.event.pull_request.user.login == 'dependabot[bot]' &&
+      github.event.pull_request.head.repo.full_name == github.repository
     uses: istic/shared-workflows/.github/workflows/auto-merge-dependabot.yml@main
     permissions:
       pull-requests: write

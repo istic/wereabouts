@@ -15,7 +15,7 @@ WORKDIR /var/www/html
 
 COPY --from=mlocati/php-extension-installer:2 /usr/bin/install-php-extensions /usr/bin/install-php-extensions
 
-RUN install-php-extensions pdo_sqlite pcntl opcache calendar gmp intl opentelemetry
+RUN install-php-extensions pdo_sqlite redis pcntl opcache calendar gmp intl opentelemetry
 
 COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
 

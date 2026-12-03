@@ -139,7 +139,13 @@ jobs:
 
   deploy-staging:
     needs: build-and-push
-    if: github.event_name == 'pull_request' && github.base_ref != 'dependabot-updates'
+    # Dependabot-triggered runs get Dependabot secrets only, so FIRTH_SSH_KEY is
+    # empty there and the deploy fails; and a failed check blocks the
+    # auto-merge gate and dependabot-main-release. Skip (not fail) instead.
+    if: >-
+      github.event_name == 'pull_request' &&
+      github.base_ref != 'dependabot-updates' &&
+      github.actor != 'dependabot[bot]'
     runs-on: ubuntu-latest
     concurrency:
       group: deploy-staging

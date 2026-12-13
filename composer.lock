@@ -3354,16 +3354,16 @@
         },
         {
             "name": "open-telemetry/sdk",
-            "version": "1.18.0",
+            "version": "1.19.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/opentelemetry-php/sdk.git",
-                "reference": "d6a4c614f217f8492ab2e15f6ec00021c9b026ea"
+                "reference": "39370f4fd2a5e567bd1742923bfeb408b29b0bc5"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/opentelemetry-php/sdk/zipball/d6a4c614f217f8492ab2e15f6ec00021c9b026ea",
-                "reference": "d6a4c614f217f8492ab2e15f6ec00021c9b026ea",
+                "url": "https://api.github.com/repos/opentelemetry-php/sdk/zipball/39370f4fd2a5e567bd1742923bfeb408b29b0bc5",
+                "reference": "39370f4fd2a5e567bd1742923bfeb408b29b0bc5",
                 "shasum": ""
             },
             "require": {
@@ -3411,7 +3411,7 @@
                     ]
                 },
                 "branch-alias": {
-                    "dev-main": "1.18.x-dev"
+                    "dev-main": "1.19.x-dev"
                 }
             },
             "autoload": {
@@ -3451,7 +3451,7 @@
                 "issues": "https://github.com/open-telemetry/opentelemetry-php/issues",
                 "source": "https://github.com/open-telemetry/opentelemetry-php"
             },
-            "time": "2026-11-26T01:07:02+00:00"
+            "time": "2026-12-04T01:41:45+00:00"
         },
         {
             "name": "open-telemetry/sem-conv",

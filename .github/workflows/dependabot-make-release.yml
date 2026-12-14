@@ -93,7 +93,7 @@ jobs:
       - name: Setup PHP
         uses: shivammathur/setup-php@v2
         with:
-          php-version: ${{ vars.PHP_VERSION }}
+          php-version-file: .php-version
           tools: composer:v2
           extensions: opentelemetry
 

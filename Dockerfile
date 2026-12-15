@@ -1,5 +1,9 @@
-# CI passes the org-level PHP_VERSION variable; the default is for local builds.
-ARG PHP_VERSION=8.4
+# .php-version is the single source of truth for PHP: CI passes it in as
+# --build-arg PHP_VERSION=$(cat .php-version), and setup-php reads the same
+# file. There is deliberately no default, so a build that skips the arg fails
+# instead of quietly using another version. Because the tag is built from an
+# ARG, Dependabot does not bump it; PHP upgrades are a .php-version change.
+ARG PHP_VERSION
 
 FROM node:26-alpine AS node-deps
 WORKDIR /var/www/html

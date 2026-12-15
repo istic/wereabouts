@@ -1,3 +1,10 @@
+# .php-version is the single source of truth for PHP: CI passes it in as
+# --build-arg PHP_VERSION=$(cat .php-version), and setup-php reads the same
+# file. There is deliberately no default, so a build that skips the arg fails
+# instead of quietly using another version. Because the tag is built from an
+# ARG, Dependabot does not bump it; PHP upgrades are a .php-version change.
+ARG PHP_VERSION
+
 FROM node:26-alpine AS node-deps
 WORKDIR /var/www/html
 COPY package.json package-lock.json ./
@@ -10,7 +17,7 @@ ARG APP_ENV=production
 ENV APP_ENV=$APP_ENV
 RUN npm run build
 
-FROM php:8.5-fpm-alpine
+FROM php:${PHP_VERSION}-fpm-alpine
 WORKDIR /var/www/html
 
 COPY --from=mlocati/php-extension-installer:2 /usr/bin/install-php-extensions /usr/bin/install-php-extensions

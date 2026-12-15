@@ -90,10 +90,27 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
 
+      # This job checks out dependabot-updates and merges main into it below,
+      # so take the PHP version from main: dependabot-updates may not have
+      # .php-version yet, and setup-php silently falls back to the latest
+      # release when the file is missing.
+      - name: Resolve PHP version from main
+        id: php
+        run: |
+          set -euo pipefail
+          git fetch origin main
+          PHP_VERSION=$(git show FETCH_HEAD:.php-version | tr -d '[:space:]')
+          if [ -z "$PHP_VERSION" ]; then
+            echo "::error::Could not read .php-version from main"
+            exit 1
+          fi
+          echo "Using PHP ${PHP_VERSION}"
+          echo "version=${PHP_VERSION}" >> "$GITHUB_OUTPUT"
+
       - name: Setup PHP
         uses: shivammathur/setup-php@v2
         with:
-          php-version: ${{ vars.PHP_VERSION }}
+          php-version: ${{ steps.php.outputs.version }}
           tools: composer:v2
           extensions: opentelemetry
 

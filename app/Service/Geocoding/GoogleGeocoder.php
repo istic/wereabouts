@@ -58,7 +58,7 @@ class GoogleGeocoder
     {
         $cached = Redis::get(static::cacheKey($query));
 
-        return $cached !== null && $cached !== false;
+        return $cached !== null;
     }
 
     /**
@@ -73,7 +73,7 @@ class GoogleGeocoder
         $cacheKey = static::cacheKey($query);
 
         $cached = Redis::get($cacheKey);
-        if ($cached !== null && $cached !== false) {
+        if ($cached !== null) {
             return $cached === self::NOT_FOUND ? null : json_decode($cached, true);
         }
 

@@ -11,12 +11,12 @@
         "lint:check": "biome lint resources/js/"
     },
     "devDependencies": {
-        "@biomejs/biome": "^2.6.11",
+        "@biomejs/biome": "^2.6.12",
         "@popperjs/core": "^2.11.6",
-        "axios": "^1.22.0",
+        "axios": "^1.23.0",
         "bootstrap": "^5.3.9",
         "concurrently": "^10.1.0",
-        "laravel-vite-plugin": "^3.2.1",
+        "laravel-vite-plugin": "^3.2.2",
         "leaflet": "^1.9.4",
         "sass": "^1.109.0",
         "sharp": "^0.35.6",

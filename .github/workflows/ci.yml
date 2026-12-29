@@ -14,6 +14,13 @@ on:
         type: string
         required: true
 
+# A new push to a PR cancels that PR's older run. Otherwise a slow older run can
+# reach deploy-staging last and cancel the newest commit's deploy. Other events
+# (pushes, releases) get a group of their own and are never cancelled.
+concurrency:
+  group: ci-${{ github.event_name == 'pull_request' && github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 env:
   REGISTRY: ghcr.io
   IMAGE_NAME: ${{ github.repository }}

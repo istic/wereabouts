@@ -10,6 +10,12 @@ updates:
     schedule:
       interval: "weekly"
     target-branch: "dependabot-updates"
+    ignore:
+      # Vite 8 only accepts Sass 1, so npm ci fails with Sass 2. Bootstrap 5
+      # does not compile with Sass 2 either. Remove this once stable releases
+      # of both support it.
+      - dependency-name: "sass"
+        update-types: ["version-update:semver-major"]
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:
